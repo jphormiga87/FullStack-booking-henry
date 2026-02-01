@@ -1,0 +1,12 @@
+1. como usuario invitado, quiero poder registrarme y crear una cuenta nueva
+    a. quiero poder llenar un formulario de servicio
+2. como usuario registrado, quiero poder iniciar sesión
+3. como usuario registrado, quiero poder reservar un turno 
+    a. ver los turnos disponibles
+    b. seleccionar un turno
+4. Como usuario registrado, quiero recibir un correo notificándome la reserva de un turno
+5. como usuario registrado, quiero poder cancelar un turno 
+6. Como usuario registrado, quiero recibir un correo notificándome la cancelación de un turno
+7. Como usuario registrado, quiero ver mi historial de turnos
+8. Como usuario registrado, quiero poder cerrar sesión
+ 

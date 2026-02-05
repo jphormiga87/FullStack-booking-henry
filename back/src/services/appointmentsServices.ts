@@ -25,3 +25,11 @@
 //   // Lógica para cancelar un turno existente
 //     console.log("Servicio para cancelar un turno existente");
 // }
+
+// Implementar una función que pueda retornar el arreglo completo de turnos.
+
+// Implementar una función que pueda obtener el detalle de un turno por ID.
+
+// Implementar una función que pueda crear un nuevo turno, siempre guardando, además, el ID del usuario que ha creado dicho turno. NO PUEDE HABER UN TURNO SIN ID DE USUARIO. 
+
+// Implementar una función que reciba el id de un turno específico y una vez identificado el turno correspondiente, cambiar su estado a “cancelled”.

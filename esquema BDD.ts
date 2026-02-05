@@ -16,7 +16,7 @@ interface User {
     activeSince: Date;
 }
 
-interface Turn {
+interface Appointment {
     daate: Date;
     time: string;
     band: Band;
@@ -25,6 +25,8 @@ interface Turn {
 }
 
 interface Credentials {
-
+    user: User;
+    password: string;
+    username: string;
 }
 

@@ -9,4 +9,5 @@
 6. Como usuario registrado, quiero recibir un correo notificándome la cancelación de un turno
 7. Como usuario registrado, quiero ver mi historial de turnos
 8. Como usuario registrado, quiero poder cerrar sesión
+9 los turnos deben ser de 1 ó 2 horas.
  

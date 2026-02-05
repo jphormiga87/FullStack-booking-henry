@@ -1,4 +1,4 @@
-import { UserDTO } from "../dto/userDTO";
+import { UserDTO } from "../dto/UserDTO";
 import { User } from "../interfaces/userInterface";
 
 let users: User[] = [];

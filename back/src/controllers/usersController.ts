@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { UserDTO } from "../dto/userDTO";
+import { UserDTO } from "../dto/UserDTO";
 import { CredentialsDTO } from "../dto/CredentialsDTO";
 
 export const getUsersController = async (req: Request, res: Response) => {

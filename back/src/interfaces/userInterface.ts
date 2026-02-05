@@ -1,5 +1,5 @@
-import { Band } from "./bandInterface";
-import { Credentials } from "./credentialsInterface";
+// import { Band } from "./bandInterface";
+// import { Credentials } from "./credentialsInterface";
 import { Status } from "../enm/statusEnm";
 
 export interface User {
@@ -10,7 +10,7 @@ export interface User {
     birthdate: Date,
     CC: number,
     //bands: Band [],
-    credentialsId: Credentials,
+    credentialsId: number,
     status: Status,
-    activeSince: Date,
+    //activeSince: Date,
 }

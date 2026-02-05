@@ -1,10 +1,12 @@
 import { Request, Response } from "express";
 import { UserDTO } from "../dto/UserDTO";
 import { CredentialsDTO } from "../dto/CredentialsDTO";
+import { getUserByIdService, getUsersService, registerUserService } from "../services/userServices";
 
 export const getUsersController = async (req: Request, res: Response) => {
   try {
-    res.status(200).json({ data:[], message: "Usuarios obtenidos exitosamente" });
+    const users = getUsersService()
+    res.status(200).json({ data:[users], message: "Usuarios obtenidos exitosamente" });
   } catch (error) {
     res.status(500).json({ message: "Error al obtener los usuarios" });
   }
@@ -13,21 +15,21 @@ export const getUsersController = async (req: Request, res: Response) => {
 
 export const getUserByIdController = async (req: Request <{id:string}>, res: Response) => {
   try {
-    res.status(200).json({data:{}, message: `Usuario con ID ${req.params.id} obtenido exitosamente` });
+    const user = getUserByIdService(Number(req.params.id))
+    res.status(200).json({data:user, message: `Usuario con ID ${req.params.id} obtenido exitosamente` });
   } catch (error) {
-    res.status(500).json({ message: "Error al obtener el usuario por ID" });
-  }
-  
+    res.status(401).json({ message: error instanceof Error ? error.message : "Unknown error" });
+  } 
 }
 
 export const registerUserController = async (req: Request< unknown, unknown, UserDTO>, res: Response) => {
-  //Tomar los datos del body de la request
-  //llamar a la función correspondiente del servicio de usuarios para la creación del nuevo usuario
-  //pedirle al servicio de credencial que cree username y password
+
   try {
+    await registerUserService(req.body)
     res.status(201).json({ message: "Usuario registrado exitosamente" });    
   } catch (error) {
-    res.status(500).json({ message: "Error al registrar el usuario" });
+    const message = error instanceof Error ? error.message : "Error desconocido"
+    res.status(401).json({ message: message });
   }
 }
 

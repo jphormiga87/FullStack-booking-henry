@@ -1,27 +1,44 @@
-import { UserDTO } from "../dto/UserDTO";
+import { UserDTO, UserResponseDTO } from "../dto/UserDTO";
+import { Status } from "../enm/statusEnm";
 import { User } from "../interfaces/userInterface";
+import { createCredentialsService } from "./credentialsServices";
 
 let users: User[] = [];
+let id: number = 0;
 
-export const getUsersService = async () => {
-  // Lógica para obtener todos los usuarios
-  try {
-     return users;
-  } catch (error) {
-    console.log("Error. Could not obtain users:", error);
-  }
+export const getUsersService = ():UserResponseDTO[] => {
+  return users.map( user => {
+    return {
+      first_name: user.first_name,
+      last_name: user.last_name,
+      email: user.email
+    }
+  });
 }
 
-export const getUserByIdService = async (id:number) => {
-    try {
-        return users.find(user => user.id === id);
-    } catch (error) {
-        console.log("Error. Could not obtain user by ID:", error);
+export const getUserByIdService = (id:number): UserResponseDTO => {
+  const userFound: User | undefined = users.find(user => user.id === id);
+  if(!userFound) throw new Error (`Unable to find user with ID: ${id}`)
+  return {
+      first_name: userFound?.first_name ?? "",
+      last_name: userFound?.last_name ?? "",
+      email: userFound?.email ?? ""
     }
 }
 
-export const registerUserService = (newUserData: UserDTO) => {
-const {first_name, last_name, birthdate, email, CC } = newUserData;
+export const registerUserService = async (newUserData: UserDTO) => {
+const newCredentialsID: number = await createCredentialsService (newUserData.username, newUserData.password);
+const newUser: User = {
+  id: ++id,
+  first_name: newUserData.first_name,
+  last_name: newUserData.last_name,
+  email: newUserData.email,
+  birthdate: newUserData.birthdate,
+  CC: newUserData.CC,
+  credentialsId: newCredentialsID,
+  status: Status.active
+}
+users.push(newUser);
 }
 
 // export const loginUserService = () => {
@@ -31,4 +48,3 @@ const {first_name, last_name, birthdate, email, CC } = newUserData;
 
 
 
-// Implementar una función que pueda crear un nuevo usuario dentro del arreglo PERO ten en cuenta que al momento de crear el usuario, debe crear su correspondiente par de credenciales llamando a la función correspondiente del servicio de credenciales. Al recibir de esta función el id de las credenciales, debe guardar el dato en la propiedad credentialsId.

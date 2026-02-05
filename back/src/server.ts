@@ -3,7 +3,7 @@ import indexRouter from "./routes";
 
 const server: Application = express();
 
-server.use(indexRouter)
 server.use(express.json());
+server.use(indexRouter)
 
 export default server;

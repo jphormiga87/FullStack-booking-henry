@@ -2,34 +2,45 @@
 
 import { Request, Response } from "express";
 import { AppointmentDTO } from "../dto/AppointmentDTO";
+import { cancelAppointmentService, getAppointmentDataService, getAppointmentsService, scheduleAppointmentService } from "../services/appointmentsServices";
+import { getUserByIdService } from "../services/userServices";
 
-
-// GET /appointments => Obtener el detalle de un turno específico.
-
-// POST /appointments/schedule => Agendar un nuevo turno.
-
-// PUT /appointments/cancel => Cambiar el estatus de un turno a “cancelled”.
 
 export const getAppointmentsController = (req: Request, res: Response) => {
-  // Lógica para obtener todos los turnos
-    console.log("Controlador para obtener todos los turnos");
-    res.status(200).json({ message: "Turnos obtenidos exitosamente" });
+  try {
+      const appointments = getAppointmentsService()
+      res.status(200).json({ data:[appointments], message: "All appointments obtained successfully" });
+    } catch (error) {
+      res.status(401).json({ message: error instanceof Error ? error.message : "Unknown error" });
+    }
 }
 
-export const getAppointmentDataController = (req: Request<{id:string}>, res: Response) => {
-  // Lógica para obtener el detalle de un turno específico
-  console.log("Controlador para obtener el detalle de un turno específico");
-  res.status(200).json({ message: `Detalle del turno con ID ${req.params.id} obtenido exitosamente` });  
+export const getAppointmentDataController = async (req: Request<{id:string}>, res: Response) => {
+  try {
+    const appointment = getAppointmentDataService(Number(req.params.id))
+    res.status(200).json({ data: appointment, message: `Appointment with ID ${req.params.id} obtained successfully` }); 
+  } catch (error) {
+    res.status(401).json({ message: error instanceof Error ? error.message : "Unknown error" });
+  }   
 }
 
 export const scheduleAppointmentController = (req: Request< unknown, unknown, AppointmentDTO>, res: Response) => {
-  // Lógica para agendar un nuevo turno
-  console.log("Controlador para agendar un nuevo turno");
-  res.status(201).json({ message: "Turno agendado exitosamente" });
+    try {
+      scheduleAppointmentService(req.body)
+      res.status(201).json({ message: "Appointment scheduled succesfully" });    
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unknown error"
+      res.status(401).json({ message: message });
+    }
 }
 
 export const cancelAppointmentController = (req: Request<{id:string}>, res: Response) => {
-  // Lógica para cancelar un turno existente
-  console.log("Controlador para cancelar un turno existente");
-  res.status(200).json({ message: "Turno cancelado exitosamente" });
+  try {
+    const appointment = getAppointmentDataService(Number(req.params.id))
+    cancelAppointmentService(Number(req.params.id))
+    res.status(200).json({data:appointment, message: "Appointment cancelled successfully" });
+  } catch (error) {
+    res.status(401).json({ message: error instanceof Error ? error.message : "Unknown error" });
+  }
+  
 }

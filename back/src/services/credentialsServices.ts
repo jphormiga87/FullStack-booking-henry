@@ -1,7 +1,7 @@
-import { Credentials } from "../interfaces/credentialsInterface"
+import { CredentialsModel, UserModel } from "../config/dataSource"
+import { CredentialsDTO, NewCredentialsDTO } from "../dto/CredentialsDTO"
+import { Credentials } from "../entities/CredentialsEntity"
 
-let credentials: Credentials[] = [];
-let id: number = 0;
 
 const crypPass = async (text: string): Promise<string> => {
   const encoder = new TextEncoder()
@@ -12,24 +12,35 @@ const crypPass = async (text: string): Promise<string> => {
   return hashHex
 }
 
-export const createCredentialsService = async (username:string ,password:string): Promise<number> => {
-  const credFound: Credentials | undefined = credentials.find(cred => cred.username === username);
-
-  if (credFound){
-    throw new Error ("Unable to create credentials, username not available")
+export const validateUsername = async (username: string): Promise<boolean> =>  {
+  const credentialsFound: Credentials | null = await CredentialsModel.findOneBy({username})
+  if (credentialsFound){
+    return true
   } else {
-    const newCredential: Credentials = {
-      id: ++id,
-      username,
-      password: await crypPass (password)
-    };
-    credentials.push(newCredential);
-    return newCredential.id;
+    return false
   }
 }
 
-export const validateCredentialsService = async (username:string, password:string): Promise <number> => {
-   const credFound: Credentials | undefined = credentials.find(cred => cred.username === username);
-  if (credFound?.password === await crypPass(password)) return credFound.id;
-  throw Error ("Credenciales incorrectas")
+export const createCredentialsService = async (newCredentialsData: NewCredentialsDTO) => {
+  if(await validateUsername(newCredentialsData.username)) throw Error ("Username already exists")
+
+   const newCredentials: Credentials = CredentialsModel.create(newCredentialsData)
+   newCredentials.password = await crypPass(newCredentials.password)
+   await CredentialsModel.save(newCredentials)
+
+   const user = await UserModel.findOneBy({
+    id: newCredentialsData.user.id
+   })
+
+   if(user){
+    user.credentials = newCredentials
+    await UserModel.save(user)
+   } else {
+    throw Error (`user with ID:${newCredentialsData.user.id} doesn't exist`)
+   }
+  
 }
+
+// export const validateCredentialsService = async (credentialsData: CredentialsDTO): Promise <number> => {
+// falta esta función
+// }

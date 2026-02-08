@@ -6,9 +6,7 @@ export class Credentials {
     @PrimaryGeneratedColumn()
     id: number
 
-    @Column({
-        unique: true
-    })
+    @Column()
     password: string
     
     @Column({

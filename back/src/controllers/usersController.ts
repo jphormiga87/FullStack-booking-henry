@@ -5,18 +5,18 @@ import { getUserByIdService, getUsersService, registerUserService } from "../ser
 
 export const getUsersController = async (req: Request, res: Response) => {
   try {
-    const users = getUsersService()
-    res.status(200).json({ data:[users], message: "Usuarios obtenidos exitosamente" });
+    const users = await getUsersService()
+    res.status(200).json({ data:[users], message: "Users obtained successfully" });
   } catch (error) {
-    res.status(500).json({ message: "Error al obtener los usuarios" });
+    res.status(500).json({ message: "Unable to obtain users" });
   }
   
 }
 
 export const getUserByIdController = async (req: Request <{id:string}>, res: Response) => {
   try {
-    const user = getUserByIdService(Number(req.params.id))
-    res.status(200).json({data:user, message: `Usuario con ID ${req.params.id} obtenido exitosamente` });
+    const user = await getUserByIdService(Number(req.params.id))
+    res.status(200).json({data:user, message: `User with ID: ${req.params.id} obtained successfully` });
   } catch (error) {
     res.status(401).json({ message: error instanceof Error ? error.message : "Unknown error" });
   } 
@@ -26,9 +26,9 @@ export const registerUserController = async (req: Request< unknown, unknown, Use
 
   try {
     await registerUserService(req.body)
-    res.status(201).json({ message: "Usuario registrado exitosamente" });    
+    res.status(201).json({ message: "User created succesfully" });    
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Error desconocido"
+    const message = error instanceof Error ? error.message : "Unknown error"
     res.status(401).json({ message: message });
   }
 }

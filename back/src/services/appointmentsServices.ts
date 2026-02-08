@@ -1,50 +1,45 @@
-import { Appointment } from "../interfaces/appointmentInterface";
 import { AppointmentDTO, AppointmentResponseDTO } from "../dto/AppointmentDTO";
-import { Status } from "../enm/statusEnm";
 import { getUserByIdService } from "./userServices";
 import { UserDTO, UserResponseDTO } from "../dto/UserDTO";
+import { AppointmentsModel, UserModel } from "../config/dataSource";
+import { Appointment } from "../entities/AppointmentEntity";
+import { Status } from "../enm/statusEnm";
 
-let appointments: Appointment[] = [];
-let id: number = 0;
-
-export const getAppointmentsService = (): AppointmentResponseDTO[]  => {
-    return appointments.map( appointment => {
-        return {
-        date: appointment.date,
-        time: appointment.time,
-        reservedBy: `${getUserByIdService(appointment.reservedBy).first_name} ${getUserByIdService(appointment.reservedBy).last_name}` 
-        }
-    });
+export const getAppointmentsService = async () => {
+    const appointments = await AppointmentsModel.find()
+    return appointments
 }
 
-export const getAppointmentDataService =  (id: number): AppointmentResponseDTO => {
-    const appointmentFound: Appointment | undefined = appointments.find(appointment => appointment.id === id);  
+export const getAppointmentDataService = async (id: number): Promise <Appointment> => {
+    const appointmentFound = await AppointmentsModel.findOneBy({
+        id
+    })
     if (!appointmentFound) throw new Error (`Appointment ID: ${id} does not exist`)
-        const user: UserResponseDTO = getUserByIdService(appointmentFound.reservedBy)
-    return {
-        date: appointmentFound.date,
-        time: appointmentFound.time,
-        reservedBy: `${user.first_name} ${user.last_name}`
-    };
+    return appointmentFound
 }
 
-export const scheduleAppointmentService = (appointmentData: AppointmentDTO) => {
-   getUserByIdService(appointmentData.userId)
-    const newAppointment: Appointment = {
-    id: ++id,
-    date: appointmentData.date,
-    time: appointmentData.time,
-    reservedBy: appointmentData.userId,
-    status: Status.active
-  }
-  appointments.push(newAppointment)
+export const scheduleAppointmentService = async (appointmentData: AppointmentDTO) => {
+  const user = await UserModel.findOneBy({ id: appointmentData.userId });
+  if (!user) throw new Error(`User with ID:${appointmentData.userId} not found`);
+
+  const newAppointment = AppointmentsModel.create({
+    ...appointmentData,
+    reservedBy: user,
+  });
+
+  return await AppointmentsModel.save(newAppointment);
 }
 
-export const cancelAppointmentService = (id: number) => {
-    const appointmentToCancel: Appointment | undefined = appointments.find( appointment => appointment.id === id); 
+
+export const cancelAppointmentService = async (id: number) => {
+    const appointmentToCancel = await AppointmentsModel.findOneBy({
+        id
+    })
     if(!appointmentToCancel){
-        throw new Error ("The appointment does not exist")
+        throw new Error (`The appointment with ID: ${id} does not exist`)
     } else {
         appointmentToCancel.status = Status.cancelled;
+        const result = await AppointmentsModel.save(appointmentToCancel)
+        return result
     }
 }

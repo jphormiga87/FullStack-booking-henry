@@ -1,6 +1,9 @@
-import { CredentialsModel, UserModel } from "../config/dataSource"
+import { EntityManager } from "typeorm"
 import { CredentialsDTO, NewCredentialsDTO } from "../dto/CredentialsDTO"
 import { Credentials } from "../entities/CredentialsEntity"
+import CredentialsRepository from "../repositories/CredentialsRepository"
+import UserRepository from "../repositories/UsersRepository"
+import { User } from "../entities/UserEntity"
 
 
 const crypPass = async (text: string): Promise<string> => {
@@ -12,35 +15,25 @@ const crypPass = async (text: string): Promise<string> => {
   return hashHex
 }
 
-export const validateUsername = async (username: string): Promise<boolean> =>  {
-  const credentialsFound: Credentials | null = await CredentialsModel.findOneBy({username})
-  if (credentialsFound){
-    return true
-  } else {
-    return false
-  }
-}
-
-export const createCredentialsService = async (newCredentialsData: NewCredentialsDTO) => {
-  if(await validateUsername(newCredentialsData.username)) throw Error ("Username already exists")
-
-   const newCredentials: Credentials = CredentialsModel.create(newCredentialsData)
-   newCredentials.password = await crypPass(newCredentials.password)
-   await CredentialsModel.save(newCredentials)
-
-   const user = await UserModel.findOneBy({
-    id: newCredentialsData.user.id
-   })
-
-   if(user){
-    user.credentials = newCredentials
-    await UserModel.save(user)
-   } else {
-    throw Error (`user with ID:${newCredentialsData.user.id} doesn't exist`)
-   }
+export const createCredentialsService = async (newCredentialsData: NewCredentialsDTO, manager: EntityManager) => {
+  const credentialsRepo = manager.getRepository(Credentials)
+  const usersRepo = manager.getRepository(User)
   
+  if(await credentialsRepo.findOneBy({username: newCredentialsData.username})) throw Error ("Username already exists")
+
+  const newCredentials: Credentials = credentialsRepo.create(newCredentialsData)
+  newCredentials.password = await crypPass(newCredentials.password)
+  await credentialsRepo.save(newCredentials)
+
+  const user = await usersRepo.findOneBy({id: newCredentialsData.user.id})
+  if (!user) throw Error ("User not found when creating credentials")
+  user.credentials = newCredentials
+  await usersRepo.save(user)
 }
 
-// export const validateCredentialsService = async (credentialsData: CredentialsDTO): Promise <number> => {
-// falta esta función
-// }
+export const validateCredentialsService = async  (credentialsData: CredentialsDTO): Promise <number> => {
+    const found:Credentials = await CredentialsRepository.findByUsername(credentialsData.username)
+    const passHash: string = await crypPass(credentialsData.password)
+    if(found.password !== passHash) throw Error (`incorrect password`)
+    return found.id
+}

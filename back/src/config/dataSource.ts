@@ -18,7 +18,3 @@ export const AppDataSource = new DataSource({
     // subscribers: [],
     // migrations: [],
 })
-
-export const UserModel = AppDataSource.getRepository(User)
-export const CredentialsModel = AppDataSource.getRepository(Credentials)
-export const AppointmentsModel = AppDataSource.getRepository(Appointment)

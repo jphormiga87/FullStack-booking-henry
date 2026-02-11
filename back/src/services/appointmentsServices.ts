@@ -5,7 +5,7 @@ import { Status } from "../enm/statusEnm";
 import AppointmentsRepository from "../repositories/AppointmentsRepository";
 import UserRepository from "../repositories/UsersRepository";
 
-export const getAppointmentsService = async () => {
+export const getAppointmentsService = async (): Promise <Appointment[]> => {
     const appointments = await AppointmentsRepository.find()
     return appointments
 }
@@ -15,7 +15,9 @@ export const getAppointmentDataService = async (id: number): Promise <Appointmen
     return appointmentFound
 }
 
-export const scheduleAppointmentService = async (appointmentData: AppointmentDTO) => {
+export const scheduleAppointmentService = async (appointmentData: AppointmentDTO): Promise <Appointment> => {
+  await AppointmentsRepository.isValid(appointmentData.date, appointmentData.time)
+  await AppointmentsRepository.alreadyScheduled(appointmentData)
   const queryRunner = AppDataSource.createQueryRunner()
   await queryRunner.connect()
   try {
@@ -30,14 +32,14 @@ export const scheduleAppointmentService = async (appointmentData: AppointmentDTO
     return result
   } catch (error) {
     await queryRunner.rollbackTransaction()
-    throw Error ("scheduleAppointmentService transaction failed")
+    throw error
   } finally {
     await queryRunner.release()
   }
 }
 
 
-export const cancelAppointmentService = async (id: number) => {
+export const cancelAppointmentService = async (id: number): Promise <Appointment> => {
     const appointmentToCancel = await AppointmentsRepository.findById(id)
     appointmentToCancel.status = Status.cancelled;
     const result = await AppointmentsRepository.save(appointmentToCancel)

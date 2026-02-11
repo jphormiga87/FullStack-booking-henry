@@ -17,8 +17,6 @@ export class Appointment {
         length: 5
     })
     time: string
-    
-    //band: Band
 
     @ManyToOne(()=> User, user => user.appointments, {nullable: false})
     reservedBy: User

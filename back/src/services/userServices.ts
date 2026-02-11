@@ -1,11 +1,11 @@
 import { AppDataSource } from "../config/dataSource";
-import { NewCredentialsDTO } from "../dto/CredentialsDTO";
+import { CredentialsDTO, NewCredentialsDTO } from "../dto/CredentialsDTO";
 import { UserDTO, UserResponseDTO } from "../dto/UserDTO";
 import { User } from "../entities/UserEntity";
 import UserRepository from "../repositories/UsersRepository";
-import { createCredentialsService } from "./credentialsServices";
+import { createCredentialsService, validateCredentialsService } from "./credentialsServices";
 
-export const getUsersService = async () => {
+export const getUsersService = async (): Promise <User[]> => {
   const users = await UserRepository.find({
     relations:{
       appointments: true
@@ -19,7 +19,8 @@ export const getUserByIdService = async (id:number): Promise<UserResponseDTO>  =
     return {
       first_name: userFound.first_name,
       last_name: userFound.last_name,
-      email: userFound.email
+      email: userFound.email,
+      appointments: userFound.appointments
     }
 }
 
@@ -48,13 +49,21 @@ export const registerUserService = async (newUserData: UserDTO): Promise <User |
     return UserRepository.findById(result.id)
   } catch (error) {
     await queryRunner.rollbackTransaction()
-    throw Error ("registerUserService transaction failed")
+    throw error
   } finally {
     await queryRunner.release()
   }
 }
 
-// export const loginUserService = () => {
-//   // Lógica para el login del usuario
-//   console.log("Servicio para el login del usuario");
-// }
+export const loginUserService = async (loginData:CredentialsDTO): Promise <User> => {
+  const credId = await validateCredentialsService(loginData)
+  const user = await UserRepository.findOne({ 
+    where:{
+      credentials: {
+        id: credId
+      }
+    }
+  })
+  if (!user) throw Error ("User doesn't exist")
+  return user
+}

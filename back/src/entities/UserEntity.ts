@@ -31,15 +31,12 @@ export class User {
     @Column({type: "integer", unique: true})
     CC: number
     
-    //bands: Band []
-    
     @OneToOne(()=> Credentials)
     @JoinColumn()
     credentials: Credentials
 
     @OneToMany( () => Appointment, appointment => appointment.reservedBy)
     appointments: Appointment[]
-
     
     @Column({
         length: 10, default: Status.active

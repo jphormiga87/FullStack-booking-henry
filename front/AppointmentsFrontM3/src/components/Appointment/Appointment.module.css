@@ -1,0 +1,7 @@
+.appointmentCard {
+  display: inline-block;
+  padding: 10px;
+  border: 1px solid #ffffff;
+  border-radius: 10%;
+  padding-bottom: 25px;
+}

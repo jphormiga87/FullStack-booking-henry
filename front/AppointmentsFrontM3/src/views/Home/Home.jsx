@@ -1,12 +1,12 @@
-import  styles from "./Home.module.css"
-import Navbar from "../../components/Navbar/Navbar"
+import styles from "./Home.module.css"
+import MyAppointments from "../Appointments/MyAppointments"
 
 const Home = () => {
     return (
-        <>
-        <Navbar />
-        <h1>Este es el Home</h1>
-        </>
+        <div className={styles.container}>
+        <h1>Bienvenido a tu sala de ensayos</h1>
+        <MyAppointments/>
+        </div>
     )
 }
 

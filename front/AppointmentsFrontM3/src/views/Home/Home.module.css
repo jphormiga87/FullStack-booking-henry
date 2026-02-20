@@ -1,4 +1,10 @@
 body {
-   background: rgb(24, 28, 28); 
-   color: rgb(255, 255, 255);
+  background: rgb(24, 28, 28);
+  color: rgb(255, 255, 255);
+  margin: 0;
+}
+
+.container {
+  width: 90vw;
+  margin: 0 auto;
 }

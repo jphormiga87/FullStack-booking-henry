@@ -1,7 +1,85 @@
 .appointmentCard {
-  display: inline-block;
+  background-color: #242424;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+}
+
+.appointmentCard:hover {
+  transform: translateY(-5px);
+  border-color: #4a90e2;
+}
+
+.infoGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 0.5px;
+  font-weight: bold;
+}
+
+.value {
+  color: #ffffff;
+  font-size: 16px;
+  margin: 0;
+}
+
+.statusBadge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: #333; /* Fondo oscuro para que resalte el texto */
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+}
+
+.statusDefault {
+  color: #4a90e2;
+  border: 1px solid rgba(74, 144, 226, 0.3);
+}
+
+.statusCancelled {
+  color: #e74c3c;
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  background-color: rgba(
+    231,
+    76,
+    60,
+    0.1
+  ); /* Un toque de fondo rojizo muy sutil */
+}
+
+.cancelBtn {
+  margin-top: 10px;
   padding: 10px;
-  border: 1px solid #ffffff;
-  border-radius: 10%;
-  padding-bottom: 25px;
+  background-color: transparent;
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancelBtn:hover {
+  background-color: #e74c3c;
+  color: white;
 }

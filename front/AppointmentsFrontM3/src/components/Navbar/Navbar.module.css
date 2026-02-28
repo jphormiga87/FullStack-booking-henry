@@ -14,3 +14,28 @@
   justify-content: flex-end;
   margin-right: 20px;
 }
+
+.containerMenu a {
+  color: #e6e1ff;
+  text-decoration: none;
+  font-weight: 600;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+.containerMenu a:hover {
+  color: #7ee8ff;
+  border-bottom-color: #7ee8ff;
+}
+
+.containerMenu a.active {
+  color: #ffd166;
+  border-bottom-color: #ffd166;
+}
+
+.containerMenu a:visited {
+  color: #c5b7ff;
+}

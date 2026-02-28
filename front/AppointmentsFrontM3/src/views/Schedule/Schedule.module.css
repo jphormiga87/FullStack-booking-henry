@@ -1,0 +1,101 @@
+.mainWrapper {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #1a1a1a;
+}
+
+.scheduleForm {
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  background-color: #242424;
+}
+
+.title {
+  margin: 0 0 20px 0;
+  color: #ffffff;
+  font-size: 28px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #dddddd;
+  margin-bottom: 5px;
+}
+
+.input {
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #4a90e2;
+  outline: none;
+}
+
+.inputError {
+  border-color: #e74c3c;
+  background-color: #fffcfc;
+}
+
+.errorMessage {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.submitBtn {
+  margin-top: 10px;
+  padding: 12px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.submitBtn:hover {
+  background-color: #357abd;
+}
+
+.submitBtn:disabled {
+  background-color: #444;
+  color: #777;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  border: 1px solid #555;
+}
+
+.submitBtn:disabled:hover {
+  background-color: #444;
+  transform: none;
+}

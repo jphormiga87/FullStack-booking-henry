@@ -1,6 +1,12 @@
-import styles from "./Appointment.module.css";
 import axios from "axios";
 import Swal from "sweetalert2";
+
+import {
+  AppointmentCard,
+  InfoGroup,
+  StatusBadge,
+  CancelButton,
+} from "../ui/AppointmentStyles";
 
 const Appointment = ({ id, date, time, status, onCancel }) => {
   const cancelAppointment = () => {
@@ -14,43 +20,36 @@ const Appointment = ({ id, date, time, status, onCancel }) => {
         onCancel();
       })
       .catch((err) => {
-        console.log(id);
         Swal.fire({
           icon: "error",
-          title: err.response.data.msg,
+          title: err.response?.data?.msg || "Error al cancelar",
         });
       });
   };
 
-  const statusClassName = `${styles.statusBadge} ${
-    status.toLowerCase() === "cancelled"
-      ? styles.statusCancelled
-      : styles.statusDefault
-  }`;
+  const formattedDate = date.includes("T") ? date.split("T")[0] : date;
 
   return (
-    <div className={styles.appointmentCard}>
-      <div className={styles.infoGroup}>
-        <span className={styles.label}>Fecha</span>
-        <p className={styles.value}>{date.split("T")[0]}</p>
-      </div>
+    <AppointmentCard>
+      <InfoGroup>
+        <span>Fecha</span>
+        <p>{formattedDate}</p>
+      </InfoGroup>
 
-      <div className={styles.infoGroup}>
-        <span className={styles.label}>Hora</span>
-        <p className={styles.value}>{time}</p>
-      </div>
+      <InfoGroup>
+        <span>Hora</span>
+        <p>{time}</p>
+      </InfoGroup>
 
-      <div className={styles.infoGroup}>
-        <span className={styles.label}>Estado</span>
-        <span className={statusClassName}>{status}</span>
-      </div>
+      <InfoGroup>
+        <span>Estado</span>
+        <StatusBadge $status={status.toLowerCase()}>{status}</StatusBadge>
+      </InfoGroup>
 
       {status.toLowerCase() !== "cancelled" && (
-        <button onClick={cancelAppointment} className={styles.cancelBtn}>
-          Cancelar
-        </button>
+        <CancelButton onClick={cancelAppointment}>Cancelar</CancelButton>
       )}
-    </div>
+    </AppointmentCard>
   );
 };
 

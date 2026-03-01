@@ -1,1 +1,0 @@
-- hacer que la vista de appointments solo muestre las del usuario registrado y no todas

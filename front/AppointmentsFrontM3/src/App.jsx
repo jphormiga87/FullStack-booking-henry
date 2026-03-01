@@ -1,3 +1,12 @@
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { ThemeProvider } from "styled-components";
+
+import { theme } from "./styles/theme";
+import { GlobalStyles } from "./styles/GlobalStyles";
+
+import { MainWrapper } from "./components/ui/FormElements";
+
 import Home from "./views/Home/Home";
 import Navbar from "./components/Navbar/Navbar";
 import MyAppointments from "./views/Appointments/MyAppointments";
@@ -6,12 +15,11 @@ import Login from "./views/Login/Login";
 import Profile from "./views/Profile/Profile";
 import Schedule from "./views/Schedule/Schedule";
 import ErrorPage from "./views/Error/ErrorPage";
-import { Routes, Route, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
 
 function App() {
   const [isLogged, setIsLogged] = useState(localStorage.getItem("user"));
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     if (
@@ -22,32 +30,32 @@ function App() {
     ) {
       navigate("/");
     }
-  }, []);
+  }, [isLogged, location.pathname, navigate]);
 
   return (
-    <>
-      <Navbar isLogged={isLogged} setIsLogged={setIsLogged} />
-      {!isLogged ? (
-        <div className="container">
-          <Routes>
-            <Route path="/" element={<Home />} />
+    <ThemeProvider theme={theme}>
+      <GlobalStyles />
 
-            <Route path="register" element={<Register />} />
-            <Route path="login" element={<Login setIsLogged={setIsLogged} />} />
-          </Routes>
-        </div>
-      ) : (
-        <div className="container">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="appointments" element={<MyAppointments />} />
-            <Route path="profile" element={<Profile />} />
-            <Route path="schedule" element={<Schedule />} />
-            <Route path="*" element={<ErrorPage />} />
-          </Routes>
-        </div>
-      )}
-    </>
+      <Navbar isLogged={isLogged} setIsLogged={setIsLogged} />
+
+      <MainWrapper>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login setIsLogged={setIsLogged} />} />
+
+          {isLogged && (
+            <>
+              <Route path="/appointments" element={<MyAppointments />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/schedule" element={<Schedule />} />
+            </>
+          )}
+
+          <Route path="*" element={<ErrorPage />} />
+        </Routes>
+      </MainWrapper>
+    </ThemeProvider>
   );
 }
 

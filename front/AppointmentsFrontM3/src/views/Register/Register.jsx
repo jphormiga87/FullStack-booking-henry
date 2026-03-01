@@ -1,9 +1,16 @@
 import axios from "axios";
 import { useFormik } from "formik";
 import { registerSchema } from "../../helpers/validationSchemas";
-import styles from "./Register.module.css";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
+
+import {
+  MainWrapper,
+  StyledForm,
+  Title,
+  SubmitButton,
+} from "../../components/ui/FormElements";
+import FormField from "../../components/ui/FormField";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -12,41 +19,22 @@ const Register = () => {
     const { confirmPassword, ...userData } = values;
     axios
       .post("http://localhost:3000/users/register", userData)
-      .then((res) => {
-        Swal.fire({
-          icon: "success",
-          title: "Registro exitoso",
-        });
+      .then(() => {
+        Swal.fire({ icon: "success", title: "Registro exitoso" });
         navigate("/login");
       })
       .catch((err) => {
-        if (err.response.data.msg.includes("email")) {
-          Swal.fire({
-            icon: "error",
-            title: `El correo electrónico ${formik.values.email} ya se encuentra registrado`,
-          });
-        }
+        const errorMsg = err.response?.data?.msg || "";
+        let title = "Error en el registro";
 
-        if (err.response.data.msg.includes("CC")) {
-          Swal.fire({
-            icon: "error",
-            title: `La cédula de ciudadanía ${formik.values.CC} ya se encuentra registrada`,
-          });
-        }
+        if (errorMsg.includes("email"))
+          title = `El correo ${values.email} ya está registrado`;
+        if (errorMsg.includes("CC"))
+          title = `La cédula ${values.CC} ya está registrada`;
+        if (errorMsg.includes("username"))
+          title = `El usuario ${values.username} ya está en uso`;
 
-        if (err.response.data.msg.includes("CC")) {
-          Swal.fire({
-            icon: "error",
-            title: `La cédula de ciudadanía ${formik.values.CC} ya se encuentra registrada`,
-          });
-        }
-
-        if (err.response.data.msg.includes("username")) {
-          Swal.fire({
-            icon: "error",
-            title: `el nombre de usuario ${formik.values.username} ya se encuentra en uso`,
-          });
-        }
+        Swal.fire({ icon: "error", title });
       });
   };
 
@@ -65,168 +53,84 @@ const Register = () => {
     onSubmit: registerUser,
   });
 
-  const getInputClass = (fieldName) => {
-    const shouldShowError =
-      (formik.values[fieldName] || formik.touched[fieldName]) &&
-      formik.errors[fieldName];
-
-    return `${styles.input} ${shouldShowError ? styles.inputError : ""}`;
-  };
+  const getError = (name) =>
+    (formik.touched[name] || formik.values[name]) && formik.errors[name];
 
   return (
-    <div className={styles.mainWrapper}>
-      <form onSubmit={formik.handleSubmit} className={styles.registerForm}>
-        <h1 className={styles.title}>Registrarse</h1>
+    <MainWrapper>
+      <StyledForm onSubmit={formik.handleSubmit} $compact>
+        <Title $compact>Registrarse</Title>
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="first_name">
-            Nombres
-          </label>
-          <input
-            id="first_name"
-            className={getInputClass("first_name")}
-            type="text"
-            {...formik.getFieldProps("first_name")}
-          />
-          {(formik.values.first_name || formik.touched.first_name) &&
-            formik.errors.first_name && (
-              <div className={styles.errorMessage}>
-                {formik.errors.first_name}
-              </div>
-            )}
-        </div>
+        <FormField
+          label="Nombres"
+          $compact
+          {...formik.getFieldProps("first_name")}
+          error={getError("first_name")}
+        />
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="last_name">
-            Apellidos
-          </label>
-          <input
-            id="last_name"
-            className={getInputClass("last_name")}
-            type="text"
-            {...formik.getFieldProps("last_name")}
-          />
-          {(formik.values.last_name || formik.touched.last_name) &&
-            formik.errors.last_name && (
-              <div className={styles.errorMessage}>
-                {formik.errors.last_name}
-              </div>
-            )}
-        </div>
+        <FormField
+          label="Apellidos"
+          $compact
+          {...formik.getFieldProps("last_name")}
+          error={getError("last_name")}
+        />
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="email">
-            Correo electrónico
-          </label>
-          <input
-            id="email"
-            className={getInputClass("email")}
-            type="text"
-            {...formik.getFieldProps("email")}
-          />
-          {(formik.values.email || formik.touched.email) &&
-            formik.errors.email && (
-              <div className={styles.errorMessage}>{formik.errors.email}</div>
-            )}
-        </div>
+        <FormField
+          label="Correo electrónico"
+          type="email"
+          $compact
+          {...formik.getFieldProps("email")}
+          error={getError("email")}
+        />
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="birthdate">
-            Fecha de nacimiento
-          </label>
-          <input
-            id="birthdate"
-            className={getInputClass("birthdate")}
-            type="date"
-            max={new Date().toISOString().split("T")[0]}
-            {...formik.getFieldProps("birthdate")}
-          />
-          {(formik.values.birthdate || formik.touched.birthdate) &&
-            formik.errors.birthdate && (
-              <div className={styles.errorMessage}>
-                {formik.errors.birthdate}
-              </div>
-            )}
-        </div>
+        <FormField
+          label="Fecha de nacimiento"
+          type="date"
+          $compact
+          max={new Date().toISOString().split("T")[0]}
+          {...formik.getFieldProps("birthdate")}
+          error={getError("birthdate")}
+        />
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="CC">
-            Cédula de ciudadanía
-          </label>
-          <input
-            id="CC"
-            className={getInputClass("CC")}
-            type="text"
-            {...formik.getFieldProps("CC")}
-          />
-          {(formik.values.CC || formik.touched.CC) && formik.errors.CC && (
-            <div className={styles.errorMessage}>{formik.errors.CC}</div>
-          )}
-        </div>
+        <FormField
+          label="Cédula de ciudadanía"
+          $compact
+          {...formik.getFieldProps("CC")}
+          error={getError("CC")}
+        />
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="username">
-            Nombre de usuario
-          </label>
-          <input
-            id="username"
-            className={getInputClass("username")}
-            type="text"
-            {...formik.getFieldProps("username")}
-          />
-          {(formik.values.username || formik.touched.username) &&
-            formik.errors.username && (
-              <div className={styles.errorMessage}>
-                {formik.errors.username}
-              </div>
-            )}
-        </div>
+        <FormField
+          label="Nombre de usuario"
+          $compact
+          {...formik.getFieldProps("username")}
+          error={getError("username")}
+        />
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="password">
-            Contraseña
-          </label>
-          <input
-            id="password"
-            className={getInputClass("password")}
-            type="password"
-            {...formik.getFieldProps("password")}
-          />
-          {(formik.values.password || formik.touched.password) &&
-            formik.errors.password && (
-              <div className={styles.errorMessage}>
-                {formik.errors.password}
-              </div>
-            )}
-        </div>
+        <FormField
+          label="Contraseña"
+          type="password"
+          $compact
+          {...formik.getFieldProps("password")}
+          error={getError("password")}
+        />
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="confirmPassword">
-            Confirmar contraseña
-          </label>
-          <input
-            id="confirmPassword"
-            className={getInputClass("confirmPassword")}
-            type="password"
-            {...formik.getFieldProps("confirmPassword")}
-          />
-          {(formik.values.confirmPassword || formik.touched.confirmPassword) &&
-            formik.errors.confirmPassword && (
-              <div className={styles.errorMessage}>
-                {formik.errors.confirmPassword}
-              </div>
-            )}
-        </div>
+        <FormField
+          label="Confirmar contraseña"
+          type="password"
+          $compact
+          {...formik.getFieldProps("confirmPassword")}
+          error={getError("confirmPassword")}
+        />
 
-        <button
+        <SubmitButton
           type="submit"
-          className={styles.submitBtn}
+          $compact
           disabled={!(formik.isValid && formik.dirty)}
         >
           Registrarse
-        </button>
-      </form>
-    </div>
+        </SubmitButton>
+      </StyledForm>
+    </MainWrapper>
   );
 };
 

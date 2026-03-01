@@ -12,10 +12,6 @@ const Navbar = ({ isLogged, setIsLogged }) => {
     localStorage.setItem("user", "");
     setIsLogged(false);
     navigate("/");
-    Swal.fire({
-      icon: "warning",
-      title: "Sesión cerrada",
-    });
   };
 
   return (

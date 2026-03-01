@@ -1,9 +1,32 @@
 import axios from "axios";
 import { useFormik } from "formik";
 import { loginSchema } from "../../helpers/validationSchemas";
-import styles from "./Login.module.css";
 import Swal from "sweetalert2";
 import { Link, useNavigate } from "react-router-dom";
+
+import {
+  MainWrapper,
+  StyledForm,
+  Title,
+  SubmitButton,
+} from "../../components/ui/FormElements";
+import FormField from "../../components/ui/FormField";
+import styled from "styled-components";
+
+const BottomText = styled.p`
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #888;
+
+  a {
+    color: ${(props) => props.theme.colors.primary};
+    font-weight: bold;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+`;
 
 const Login = ({ setIsLogged }) => {
   const navigate = useNavigate();
@@ -12,75 +35,54 @@ const Login = ({ setIsLogged }) => {
     axios
       .post("http://localhost:3000/users/login", values)
       .then((response) => {
-        Swal.fire({
-          icon: "success",
-          title: "credenciales correctas",
-        });
         setIsLogged(true);
-        navigate("/");
         localStorage.setItem("user", JSON.stringify(response.data.user.id));
+        navigate("/profile");
       })
-      .catch((error) => {
+      .catch(() => {
         Swal.fire({
           icon: "error",
-          title: "credenciales incorrectas",
+          title: "Credenciales incorrectas",
         });
       });
   };
 
   const formik = useFormik({
-    initialValues: {
-      username: "",
-      password: "",
-    },
+    initialValues: { username: "", password: "" },
     validationSchema: loginSchema,
     onSubmit: loginUser,
   });
-  const getInputClass = (fieldName) => {
-    return `${styles.input} ${formik.touched[fieldName] && formik.errors[fieldName] ? styles.inputError : ""}`;
-  };
 
   return (
-    <div className={styles.loginContainer}>
-      <form onSubmit={formik.handleSubmit} className={styles.loginForm}>
-        <h1 className={styles.h1Login}>Iniciar Sesión</h1>
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="username">
-            Usuario
-          </label>
-          <input
-            id="username"
-            className={getInputClass("username")}
-            type="text"
-            {...formik.getFieldProps("username")}
-          />
-          {formik.touched.username && formik.errors.username && (
-            <div className={styles.errorMessage}>{formik.errors.username}</div>
-          )}
-        </div>
-        <div className={styles.fieldGroup}>
-          <label className={styles.label} htmlFor="password">
-            Contraseña
-          </label>
-          <input
-            id="password"
-            className={getInputClass("password")}
-            type="password"
-            {...formik.getFieldProps("password")}
-          />
-          {formik.touched.password && formik.errors.password && (
-            <div className={styles.errorMessage}>{formik.errors.password}</div>
-          )}
-        </div>
-        <button type="submit" className={styles.submitBtn}>
-          Entrar
-        </button>
-        <br />
-        <label>
-          ¿aún no tienes una cuenta? <Link to="/register"> Regístrate</Link>
-        </label>
-      </form>
-    </div>
+    <MainWrapper>
+      <StyledForm onSubmit={formik.handleSubmit}>
+        <Title>Iniciar Sesión</Title>
+
+        <FormField
+          label="Usuario"
+          name="username"
+          type="text"
+          placeholder="Tu nombre de usuario"
+          error={formik.touched.username && formik.errors.username}
+          {...formik.getFieldProps("username")}
+        />
+
+        <FormField
+          label="Contraseña"
+          name="password"
+          type="password"
+          placeholder="••••••••"
+          error={formik.touched.password && formik.errors.password}
+          {...formik.getFieldProps("password")}
+        />
+
+        <SubmitButton type="submit">Entrar</SubmitButton>
+
+        <BottomText>
+          ¿Aún no tienes una cuenta? <Link to="/register">Regístrate</Link>
+        </BottomText>
+      </StyledForm>
+    </MainWrapper>
   );
 };
 

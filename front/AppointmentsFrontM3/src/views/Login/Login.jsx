@@ -3,8 +3,11 @@ import { useFormik } from "formik";
 import { loginSchema } from "../../helpers/validationSchemas";
 import styles from "./Login.module.css";
 import Swal from "sweetalert2";
+import { Link, useNavigate } from "react-router-dom";
 
-const Login = () => {
+const Login = ({ setIsLogged }) => {
+  const navigate = useNavigate();
+
   const loginUser = (values) => {
     axios
       .post("http://localhost:3000/users/login", values)
@@ -13,6 +16,9 @@ const Login = () => {
           icon: "success",
           title: "credenciales correctas",
         });
+        setIsLogged(true);
+        navigate("/");
+        localStorage.setItem("user", JSON.stringify(response.data.user.id));
       })
       .catch((error) => {
         Swal.fire({
@@ -38,7 +44,6 @@ const Login = () => {
     <div className={styles.loginContainer}>
       <form onSubmit={formik.handleSubmit} className={styles.loginForm}>
         <h1 className={styles.h1Login}>Iniciar Sesión</h1>
-
         <div className={styles.fieldGroup}>
           <label className={styles.label} htmlFor="username">
             Usuario
@@ -53,7 +58,6 @@ const Login = () => {
             <div className={styles.errorMessage}>{formik.errors.username}</div>
           )}
         </div>
-
         <div className={styles.fieldGroup}>
           <label className={styles.label} htmlFor="password">
             Contraseña
@@ -68,10 +72,13 @@ const Login = () => {
             <div className={styles.errorMessage}>{formik.errors.password}</div>
           )}
         </div>
-
         <button type="submit" className={styles.submitBtn}>
           Entrar
         </button>
+        <br />
+        <label>
+          ¿aún no tienes una cuenta? <Link to="/register"> Regístrate</Link>
+        </label>
       </form>
     </div>
   );

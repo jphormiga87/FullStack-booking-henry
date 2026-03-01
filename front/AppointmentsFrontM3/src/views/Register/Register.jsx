@@ -3,8 +3,11 @@ import { useFormik } from "formik";
 import { registerSchema } from "../../helpers/validationSchemas";
 import styles from "./Register.module.css";
 import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
+  const navigate = useNavigate();
+
   const registerUser = (values) => {
     const { confirmPassword, ...userData } = values;
     axios
@@ -14,6 +17,7 @@ const Register = () => {
           icon: "success",
           title: "Registro exitoso",
         });
+        navigate("/login");
       })
       .catch((err) => {
         if (err.response.data.msg.includes("email")) {

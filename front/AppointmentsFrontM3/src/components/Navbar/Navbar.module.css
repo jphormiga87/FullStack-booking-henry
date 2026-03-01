@@ -16,7 +16,7 @@
 }
 
 .containerMenu a {
-  color: #e6e1ff;
+  color: #ffffff;
   text-decoration: none;
   font-weight: 600;
   transition:
@@ -27,7 +27,7 @@
 }
 
 .containerMenu a:hover {
-  color: #7ee8ff;
+  color: #ffffff;
   border-bottom-color: #7ee8ff;
 }
 
@@ -37,5 +37,22 @@
 }
 
 .containerMenu a:visited {
-  color: #c5b7ff;
+  color: #ffffff;
+}
+
+.logout {
+  color: #ffffff; /* Un rojo suave o el color de tu marca */
+  cursor: pointer;
+  font-weight: bold;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+.logout:hover {
+  color: #f3a8a8;
+  opacity: 0.7;
+  border-bottom-color: #f3a8a8;
 }

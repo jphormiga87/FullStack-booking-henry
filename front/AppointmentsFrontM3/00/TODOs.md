@@ -1,4 +1,1 @@
-- En caso de que el login sea exitoso guardar la información enviada por el Back en el Local Storage del navegador. Te sugerimos guardar esta información dentro de un objeto, en la propiedad “user”.
-- crear formulario de schedule
-- conectar formulario de schedule con el back
 - hacer que la vista de appointments solo muestre las del usuario registrado y no todas

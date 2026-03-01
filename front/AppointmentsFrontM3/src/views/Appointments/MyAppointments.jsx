@@ -6,12 +6,18 @@ import axios from "axios";
 const MyAppointments = () => {
   const [apps, setApps] = useState([]);
 
-  useEffect(() => {
+  const fetchAppointments = () => {
     axios
       .get("http://localhost:3000/appointments")
       .then((res) => setApps(res.data.data))
       .catch((err) => console.log(err));
+  };
+
+  useEffect(() => {
+    fetchAppointments();
   }, []);
+
+  const userId = +localStorage.getItem("user");
 
   return (
     <div className={styles.mainContainer}>
@@ -19,15 +25,19 @@ const MyAppointments = () => {
 
       <ul className={styles.appointmentCardsContainer}>
         {apps.length > 0 ? (
-          apps.map((app) => (
-            <li key={app.id} className={styles.appointmentItem}>
-              <Appointment
-                date={app.date}
-                time={app.time}
-                status={app.status}
-              />
-            </li>
-          ))
+          apps
+            .filter((app) => app.reservedBy.id === userId)
+            .map((app) => (
+              <li key={app.id} className={styles.appointmentItem}>
+                <Appointment
+                  id={app.id}
+                  date={app.date}
+                  time={app.time}
+                  status={app.status}
+                  onCancel={fetchAppointments}
+                />
+              </li>
+            ))
         ) : (
           <li className={styles.noAppointments}>No hay reservaciones</li>
         )}

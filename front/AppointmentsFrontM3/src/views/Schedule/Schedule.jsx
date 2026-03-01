@@ -25,9 +25,12 @@ const Schedule = () => {
     const offset = getTimezoneOffset();
     const formattedDate = `${date}T00:00:00${offset}`;
 
+    const userId = localStorage.getItem("user");
+
     const dataToSend = {
       date: formattedDate,
       time: time,
+      userId,
     };
 
     axios

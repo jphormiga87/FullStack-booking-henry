@@ -1,9 +1,25 @@
 import styles from "./Appointment.module.css";
 import axios from "axios";
+import Swal from "sweetalert2";
 
-const Appointment = ({ date, time, status }) => {
-  const cancelAppointment = (id) => {
-    axios.put(`http://localhost:3000/appointments/cancel/${id}`);
+const Appointment = ({ id, date, time, status, onCancel }) => {
+  const cancelAppointment = () => {
+    axios
+      .put(`http://localhost:3000/appointments/cancel/${id}`)
+      .then(() => {
+        Swal.fire({
+          icon: "warning",
+          title: "Reservación cancelada",
+        });
+        onCancel();
+      })
+      .catch((err) => {
+        console.log(id);
+        Swal.fire({
+          icon: "error",
+          title: err.response.data.msg,
+        });
+      });
   };
 
   const statusClassName = `${styles.statusBadge} ${
@@ -30,7 +46,7 @@ const Appointment = ({ date, time, status }) => {
       </div>
 
       {status.toLowerCase() !== "cancelled" && (
-        <button onClick={cancelAppointment()} className={styles.cancelBtn}>
+        <button onClick={cancelAppointment} className={styles.cancelBtn}>
           Cancelar
         </button>
       )}

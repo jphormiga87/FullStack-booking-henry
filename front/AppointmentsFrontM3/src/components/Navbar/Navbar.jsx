@@ -1,37 +1,69 @@
 import styles from "./Navbar.module.css";
 import logo from "../../assets/logo.png";
-import { Link } from "react-router-dom";
+import Swal from "sweetalert2";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
-const Navbar = () => {
+const Navbar = ({ isLogged, setIsLogged }) => {
+  const location = useLocation();
+  const isActive = (path) => (location.pathname === path ? styles.active : "");
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.setItem("user", "");
+    setIsLogged(false);
+    navigate("/");
+    Swal.fire({
+      icon: "warning",
+      title: "Sesión cerrada",
+    });
+  };
+
   return (
     <div className={styles.containerNav}>
       <Link to="/">
         <img src={logo} />
       </Link>
       <ul className={styles.containerMenu}>
-        {/* con un estado quitar la opción de login cuando el usuario esté
-        logineado */}
-        <li>
-          <Link to="/login">Login</Link>
-        </li>
-        {/* con un estado quitar esta opción cuando el usuario esté
-        logineado */}
-        <li>
-          <Link to="/register">Registrarse</Link>
-        </li>
+        {!isLogged && (
+          <>
+            <li>
+              <Link to="/login" className={isActive("/login")}>
+                Login
+              </Link>
+            </li>
+            <li>
+              <Link to="/register" className={isActive("/register")}>
+                Registrarse
+              </Link>
+            </li>
+          </>
+        )}
+        {isLogged && (
+          <>
+            <li>
+              <Link to="/schedule" className={isActive("/schedule")}>
+                Hacer una reservación
+              </Link>
+            </li>
 
-        <li>
-          <Link to="/schedule">Hacer una reservación</Link>
-        </li>
+            <li>
+              <Link to="/appointments" className={isActive("/appointments")}>
+                Mis reservaciones
+              </Link>
+            </li>
 
-        {/* con un estado quitar estas dos opciones cuando el usuario no esté
-        logineado */}
-        <li>
-          <Link to="/appointments">Mis reservaciones</Link>
-        </li>
-        <li>
-          <Link to="/profile">Mi perfil</Link>
-        </li>
+            <li>
+              <Link to="/profile" className={isActive("/profile")}>
+                Mi perfil
+              </Link>
+            </li>
+            <li>
+              <span className={styles.logout} onClick={handleLogout}>
+                Cerrar sesión
+              </span>
+            </li>
+          </>
+        )}
       </ul>
     </div>
   );

@@ -1,137 +1,140 @@
-# 🎸 Sistema de Gestión de Turnos - Sala de Ensayos
+# 🎸 Rehearsal Studio Booking System
 
-¡Bienvenido al **Sistema de Gestión de Turnos para Salas de Ensayo**! 🎧  
-Esta aplicación permite a los músicos y bandas registrarse, iniciar sesión y reservar turnos para sus salas de ensayo de manera rápida y sin complicaciones.
+🌐 **Languages / Idiomas:**
+English | [Español](README.es.md)
 
-El proyecto está estructurado con una arquitectura moderna de **Frontend (React)** y **Backend (Node.js + TypeScript)** para garantizar un rendimiento óptimo, escalabilidad y una gran experiencia de usuario.
+Welcome to the **Rehearsal Studio Booking System**! 🎧  
+This application allows musicians and bands to register, log in, and book sessions for rehearsal rooms quickly and hassle-free.
 
----
-
-## 🚀 Características Principales
-
-* 🔐 **Autenticación Segura:** Registro e inicio de sesión de usuarios.
-* 📅 **Gestión de Turnos:** Creación de reservas con selección de fecha, hora y estado.
-* ❌ **Cancelación de Reservas:** Posibilidad de cancelar turnos agendados.
-* 📱 **Diseño Reactivo:** Interfaz moderna, amigable y adaptada a dispositivos móviles.
+The project is structured using a modern **Frontend (React)** and **Backend (Node.js + TypeScript)** architecture to ensure optimal performance, scalability, and an excellent user experience.
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## 🚀 Key Features
+
+* 🔐 **Secure Authentication:** User registration and login.
+* 📅 **Booking Management:** Create reservations with date, time, and status selection.
+* ❌ **Booking Cancellation:** Ability to cancel scheduled appointments.
+* 📱 **Responsive Design:** Modern, user-friendly interface optimized for mobile devices.
+
+---
+
+## 🛠️ Tech Stack
 
 ### Backend (`/back`)
-* **Entorno de ejecución:** [Node.js](https://nodejs.org/)
-* **Lenguaje:** [TypeScript](https://www.typescriptlang.org/) (Tipado estático y robustez)
-* **Framework Web:** [Express](https://expressjs.com/) (API REST estructurada)
-* **ORM:** [TypeORM](https://typeorm.io/) (Mapeo de base de datos orientado a objetos)
-* **Base de Datos:** [PostgreSQL](https://www.postgresql.org/)
+* **Runtime Environment:** [Node.js](https://nodejs.org/)
+* **Language:** [TypeScript](https://www.typescriptlang.org/) (Static typing and robustness)
+* **Web Framework:** [Express](https://expressjs.com/) (Structured REST API)
+* **ORM:** [TypeORM](https://typeorm.io/) (Object-Relational Mapping)
+* **Database:** [PostgreSQL](https://www.postgresql.org/)
 
 ### Frontend (`/front/AppointmentsFrontM3`)
-* **Librería Principal:** [React](https://react.dev/) (SPA reactiva)
-* **Herramienta de Construcción:** [Vite](https://vite.dev/) (Compilación ultrarrápida)
-* **Enrutamiento:** [React Router Dom](https://reactrouter.com/)
-* **Estilos:** [Styled-components](https://styled-components.com/) (CSS-in-JS)
-* **Formularios:** [Formik](https://formik.org/) + [Yup](https://github.com/jquense/yup) (Validaciones robustas)
-* **Peticiones HTTP:** [Axios](https://axios-http.com/)
-* **Alertas Visuales:** [SweetAlert2](https://sweetalert2.github.io/)
+* **Main Library:** [React](https://react.dev/) (Reactive SPA)
+* **Build Tool:** [Vite](https://vite.dev/) (Ultra-fast build/bundling)
+* **Routing:** [React Router Dom](https://reactrouter.com/)
+* **Styling:** [Styled-components](https://styled-components.com/) (CSS-in-JS)
+* **Forms:** [Formik](https://formik.org/) + [Yup](https://github.com/jquense/yup) (Robust validation)
+* **HTTP Requests:** [Axios](https://axios-http.com/)
+* **Visual Alerts:** [SweetAlert2](https://sweetalert2.github.io/)
 
 ---
 
-## 📁 Estructura del Repositorio
+## 📁 Repository Structure
 
 ```text
 ├── back/                      # Backend (Node.js + TS)
 │   ├── src/
-│   │   ├── config/            # Configuración de base de datos y variables de entorno
-│   │   ├── controllers/       # Lógica de las rutas de la API
-│   │   ├── entities/          # Modelos de TypeORM (User, Appointment, Credentials)
-│   │   ├── routes/            # Definición de endpoints
-│   │   ├── services/          # Reglas de negocio y comunicación con repositorios
-│   │   └── index.ts           # Punto de entrada del servidor
-│   └── .env.example           # Plantilla de configuración de entorno
+│   │   ├── config/            # Database configuration and environment variables
+│   │   ├── controllers/       # API route controllers
+│   │   ├── entities/          # TypeORM models (User, Appointment, Credentials)
+│   │   ├── routes/            # API endpoints definition
+│   │   ├── services/          # Business logic and database repository interactions
+│   │   └── index.ts           # Server entry point
+│   └── .env.example           # Environment configuration template
 │
 └── front/
     └── AppointmentsFrontM3/   # Frontend (React + Vite)
         ├── src/
-        │   ├── components/    # Componentes reutilizables (Botones, Tarjetas, etc.)
-        │   ├── views/         # Páginas principales (Login, Register, Mis Turnos)
-        │   └── main.jsx       # Punto de entrada de React
+        │   ├── components/    # Reusable components (Buttons, Cards, etc.)
+        │   ├── views/         # Main views (Login, Register, My Bookings)
+        │   └── main.jsx       # React entry point
 ```
 
 ---
 
-## ⚙️ Requisitos Previos
+## ⚙️ Prerequisites
 
-Antes de comenzar, asegúrate de tener instalado:
-1. **Node.js** (versión 18 o superior recomendada).
-2. **PostgreSQL** corriendo en tu máquina local.
+Before getting started, make sure you have installed:
+1. **Node.js** (version 18 or higher recommended).
+2. **PostgreSQL** running locally.
 
 ---
 
-## 💻 Instalación y Configuración
+## 💻 Installation and Setup
 
-Sigue estos pasos para poner a funcionar el proyecto en tu computadora:
+Follow these steps to get the project running on your local machine:
 
-### Paso 1: Configurar el Backend 🖥️
+### Step 1: Set up the Backend 🖥️
 
-1. Abre una terminal y navega hasta la carpeta del backend:
+1. Open a terminal and navigate to the backend directory:
    ```bash
    cd back
    ```
-2. Instala las dependencias necesarias:
+2. Install the required dependencies:
    ```bash
    npm install
    ```
-3. Configura las variables de entorno. Duplica el archivo `.env.example` y renómbralo a `.env`:
+3. Set up the environment variables. Copy the `.env.example` file and rename it to `.env`:
    ```bash
    cp .env.example .env
    ```
-4. Edita el archivo `.env` con las credenciales de tu base de datos PostgreSQL local:
+4. Edit the `.env` file with your local PostgreSQL database credentials:
    ```env
    PORT = 3000
    DB_HOST = localhost
    DB_PORT = 5432
-   DB_USERNAME = tu_usuario_de_postgres
-   DB_PASSWORD = tu_contraseña_de_postgres
-   DB_DATABASE = nombre_de_tu_base_de_datos
+   DB_USERNAME = your_postgres_username
+   DB_PASSWORD = your_postgres_password
+   DB_DATABASE = your_database_name
    DB_SYNC = true
    DB_DROP = false
    DB_LOGGING = true
    ```
-   > ⚠️ **Nota:** Asegúrate de crear la base de datos en tu PostgreSQL antes de iniciar el servidor (por ejemplo, usando pgAdmin o `CREATE DATABASE nombre_de_tu_base_de_datos;` en la terminal).
+   > ⚠️ **Note:** Make sure you create the database in PostgreSQL before starting the server (e.g., using pgAdmin or running `CREATE DATABASE database_name;` in the terminal).
 
-5. Inicia el servidor de desarrollo:
+5. Start the development server:
    ```bash
    npm run start
    ```
-   *El backend estará escuchando en: `http://localhost:3000`*
+   *The backend will run at: `http://localhost:3000`*
 
 ---
 
-### Paso 2: Configurar el Frontend 🎨
+### Step 2: Set up the Frontend 🎨
 
-1. Abre otra ventana de la terminal y navega hasta la carpeta del frontend:
+1. Open another terminal window and navigate to the frontend directory:
    ```bash
    cd front/AppointmentsFrontM3
    ```
-2. Instala las dependencias:
+2. Install the dependencies:
    ```bash
    npm install
    ```
-3. Inicia la aplicación en modo desarrollo:
+3. Start the application in development mode:
    ```bash
    npm run dev
    ```
-   *El frontend estará disponible en: `http://localhost:5173` (o el puerto que te indique la consola).*
+   *The frontend will be available at: `http://localhost:5173` (or the port specified in your console).*
 
 ---
 
-## 🧪 ¿Cómo probar la aplicación? (Flujo de Uso)
+## 🧪 Testing the Application (User Flow)
 
-Una vez que tengas ambos servidores corriendo:
+Once both servers are running:
 
-1. **Abrir la App:** Entra a `http://localhost:5173` en tu navegador.
-2. **Registrarse:** Ve a la sección de **Registro** y crea una nueva cuenta de usuario.
-3. **Iniciar Sesión:** Usa las credenciales creadas para ingresar al sistema.
-4. **Ver Turnos:** Al ingresar, verás la sección de **Mis Turnos**. Al ser una cuenta nueva, no tendrás reservas aún.
-5. **Reservar un Turno:** Haz clic en **Nuevo Turno**, selecciona el día, la hora de tu preferencia y confirma la reserva. ¡Verás cómo aparece automáticamente en tu lista!
-6. **Cancelar un Turno:** Si deseas anular una reserva, haz clic en el botón de cancelar dentro de la tarjeta del turno correspondiente. El estado cambiará visualmente a "Cancelado".
+1. **Open the App:** Navigate to `http://localhost:5173` in your browser.
+2. **Register:** Go to the **Register** section and create a new user account.
+3. **Log In:** Use the newly created credentials to log in.
+4. **View Bookings:** Once logged in, you will see the **My Bookings** section. Since this is a new account, you will not have any reservations yet.
+5. **Book a Session:** Click on **New Booking**, select your preferred date and time, and confirm the reservation. You will see it automatically appear in your list!
+6. **Cancel a Booking:** If you want to cancel a reservation, click the cancel button on the corresponding booking card. The status will visually change to "Cancelled".
